@@ -12,19 +12,20 @@
     tools:context=".SplashActivity">
 
     <com.google.android.material.card.MaterialCardView
-        android:layout_width="96dp"
-        android:layout_height="96dp"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
         app:cardBackgroundColor="@color/white"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="8dp">
+        app:cardCornerRadius="26dp"
+        app:cardElevation="8dp"
+        app:strokeColor="#44FFFFFF"
+        app:strokeWidth="2dp">
 
         <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:contentDescription="@string/app_icon_desc"
-            android:src="@drawable/ic_baseline_note_48"
-            app:tint="@color/my_primary_accent" />
+            android:scaleType="centerCrop"
+            android:src="@drawable/app_logo" />
     </com.google.android.material.card.MaterialCardView>
 
     <TextView

@@ -1,42 +1,60 @@
 # Google Play Store Listing — NoteBook Pro
 
 ## App Name (max 30 characters)
-NoteBook Pro - Cloud Notes
-*(26 characters)*
+NoteBook Pro: Notes & Notepad
+*(29 / 30 characters)*
+
+---
 
 ## Short Description (max 80 characters)
-Simple, fast & secure cloud-synced notes with Google Sign-In & Dark Mode.
-*(73 characters)*
+Fast, secure notepad & cloud notes app with instant search, dark mode & sync.
+*(77 / 80 characters)*
 
-## Full Description
-**NoteBook Pro** is a clean, lightweight, and reliable note-taking app built to keep your ideas, tasks, and reminders organized and backed up in the cloud.
+---
+
+## Full Description (max 4000 characters)
+Looking for a fast, simple, and reliable **notes app** to capture your ideas anytime? **NoteBook Pro** is a lightweight digital **notepad and cloud notebook** designed to keep your daily notes, study notes, meeting notes, and quick thoughts organized, searchable, and safely backed up.
+
+Whether you are jotting down a quick reminder, writing detailed study notes, or organizing daily tasks, NoteBook Pro gives you a clean, distraction-free writing experience on Android.
 
 ### Key Features
-- **Fast & Distraction-Free Writing:** Create, view, edit, and delete notes in seconds with a clean, clutter-free interface.
-- **Cloud Sync Across Devices:** Your notes are securely stored in your personal cloud account so you never lose important thoughts.
-- **Google Sign-In & Email Login:** Sign in effortlessly with your Google account or create an email account with email verification and password reset support.
-- **Offline Ready:** Save or delete notes even without an internet connection—changes sync automatically once you are back online.
-- **Light & Dark Mode Support:** Automatically adapts to your device theme for comfortable reading day and night.
-- **Safe Note Deletion:** Built-in delete confirmation helps prevent accidental note loss.
 
-### Privacy & Security
-Your notes are tied to your authenticated account. Sign out anytime from the top menu.
+- **Fast & Clean Notepad:** Create, read, update, and manage notes in seconds with a modern, clutter-free interface.
+- **Instant Note Search:** Quickly find any note by searching across both note titles and content in real time.
+- **Automatic Cloud Backup & Sync:** Keep your notes safely synced to your personal cloud account so you can access them even when you switch devices.
+- **Offline Support:** Save or delete notes even without an internet connection — your changes automatically sync once you are back online.
+- **Google Sign-In & Email Account:** Sign in effortlessly with your Google account or register with email, complete with email verification and password reset support.
+- **Light & Dark Mode:** Comfortably read and write day or night with automatic Light and Dark theme support.
+- **Thoughtful Writing Tools:** See live character counts and timestamps while editing, plus built-in **unsaved changes** and **delete confirmation** prompts to protect your notes from accidental loss.
 
----
+### Why Choose NoteBook Pro?
+- Lightweight, smooth, and easy to use
+- Organized card view with quick timestamps and note previews
+- Built for Android 16 with modern edge-to-edge display support
+- Sign out securely anytime from the menu
 
-## Release Notes (What's New in v1.4)
-- Updated target SDK to Android 16 (API 36) with full edge-to-edge display support
-- Added Google Sign-In and Forgot Password recovery
-- Added Dark Mode support and improved editor scrolling
-- Added offline-aware save/delete handling and delete confirmation dialog
-- General stability, security, and UI improvements
+Download **NoteBook Pro** today and keep every important note right at your fingertips!
 
 ---
 
-## Generated Graphic Assets Checklist
-- `app-icon-512x512.png` — Play Store High-res App Icon (`512 x 512 px`)
-- `feature-graphic-1024x500.png` — Play Store Feature Graphic (`1024 x 500 px`)
-- `screenshot-1-notes-list.png` — Phone Screenshot 1 (`1080 x 1920 px`)
-- `screenshot-2-note-editor.png` — Phone Screenshot 2 (`1080 x 1920 px`)
-- `screenshot-3-login.png` — Phone Screenshot 3 (`1080 x 1920 px`)
-- `screenshot-4-dark-mode.png` — Phone Screenshot 4 (`1080 x 1920 px`)
+## What's New / Release Notes for v1.5 (max 500 characters)
+- Fresh modern Material UI with brand-new app icon & Dark Mode
+- Instant search across note titles and content
+- Google Sign-In and Forgot Password support
+- Offline-ready save & delete with automatic cloud sync
+- Unsaved changes guard, delete confirmation, and live character counter
+- Updated for Android 16 (API 36) with edge-to-edge support & stability fixes
+*(362 / 500 characters)*
+
+---
+
+## Play Console Category & Graphic Assets Checklist
+- **App Category:** Productivity
+- **Suggested Store Tags:** Notes, Notepad, Notebook, Cloud Notes, Writing
+- **App Icon (`512 x 512 px`):** `play-store-assets/app-icon-512x512.png`
+- **Feature Graphic (`1024 x 500 px`):** `play-store-assets/feature-graphic-1024x500.png`
+- **Phone Screenshots (`1080 x 1920 px`):**
+  - `play-store-assets/screenshot-1-notes-list.png`
+  - `play-store-assets/screenshot-2-note-editor.png`
+  - `play-store-assets/screenshot-3-login.png`
+  - `play-store-assets/screenshot-4-dark-mode.png`
