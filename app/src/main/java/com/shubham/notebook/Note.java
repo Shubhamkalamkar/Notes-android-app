@@ -1,7 +1,10 @@
 package com.shubham.notebook;
 
+import androidx.annotation.Keep;
+
 import com.google.firebase.Timestamp;
 
+@Keep
 public class Note {
     String title;
     String content;

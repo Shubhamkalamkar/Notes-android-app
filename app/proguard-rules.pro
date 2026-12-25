@@ -16,6 +16,10 @@
 # debugging stack traces.
 #-keepattributes SourceFile,LineNumberTable
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Keep Firestore model classes so R8 shrinking does not strip fields or no-arg constructors
+-keepclassmembers class com.shubham.notebook.Note {
+    *;
+}
+-keep class com.shubham.notebook.Note {
+    *;
+}

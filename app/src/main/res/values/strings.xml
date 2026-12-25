@@ -1,3 +1,32 @@
 <resources>
     <string name="app_name">NoteBook Pro</string>
+    <string name="app_tagline">Capture Ideas. Sync Everywhere.</string>
+    <string name="notes_title">Notes</string>
+    <string name="new_note">New Note</string>
+    <string name="add_new_note">Add New Note</string>
+    <string name="edit_note">Edit Note</string>
+    <string name="save">Save</string>
+    <string name="delete_note">Delete Note</string>
+    <string name="delete_note_confirm_title">Delete Note</string>
+    <string name="delete_note_confirm_message">Are you sure you want to permanently delete this note?</string>
+    <string name="discard_changes_title">Discard changes?</string>
+    <string name="discard_changes_message">You have unsaved changes. Leave without saving?</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep Editing</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="search_notes_hint">Search notes…</string>
+    <string name="clear_search_desc">Clear search</string>
+    <string name="empty_notes_message">No notes yet.\nTap "New Note" below to write your first note.</string>
+    <string name="no_search_results">No matching notes found.</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="reset_password_title">Reset Password</string>
+    <string name="reset_password_hint">Enter your account email</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="or_continue_with">OR</string>
+    <string name="menu_button_desc">Menu</string>
+    <string name="add_note_button_desc">Add note</string>
+    <string name="back_button_desc">Back</string>
+    <string name="app_icon_desc">App icon</string>
+    <string name="logout">Logout</string>
 </resources>

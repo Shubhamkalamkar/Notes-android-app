@@ -2,26 +2,55 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/my_primary"
-    android:orientation="vertical"
+    android:background="@drawable/header_gradient"
     android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
     tools:context=".SplashActivity">
 
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/app_icon_desc"
+            android:src="@drawable/ic_baseline_note_48"
+            app:tint="@color/my_primary_accent" />
+    </com.google.android.material.card.MaterialCardView>
+
     <TextView
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
         android:text="@string/app_name"
-        android:textSize="32sp"
         android:textColor="@color/white"
-        android:textStyle="bold"
-        android:gravity="center"/>
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:alpha="0.9"
+        android:gravity="center"
+        android:text="@string/app_tagline"
+        android:textColor="@color/white"
+        android:textSize="14sp" />
 
     <ProgressBar
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:indeterminateTint="@color/white"
-        android:layout_margin="16dp"/>
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginTop="28dp"
+        android:indeterminateTint="@color/white" />
 
 </LinearLayout>

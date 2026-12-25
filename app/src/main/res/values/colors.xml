@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="my_primary">#FF24D3FE</color>
+    <color name="my_primary_accent">#FF0EA5E9</color>
+    <color name="my_primary_dark">#FF0284C7</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="surface_background">#FFF4F7FB</color>
+    <color name="card_background">#FFFFFFFF</color>
+    <color name="card_stroke">#FFE2E8F0</color>
+    <color name="divider_color">#1A64748B</color>
+    <color name="text_primary">#FF0F172A</color>
+    <color name="text_secondary">#FF64748B</color>
+    <color name="danger_red">#FFDC2626</color>
+    <color name="danger_bg">#FFFEF2F2</color>
 </resources>

@@ -8,57 +8,94 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.firebase.ui.firestore.FirestoreRecyclerAdapter;
-import com.firebase.ui.firestore.FirestoreRecyclerOptions;
+import java.util.Objects;
 
-public class NoteAdapter extends FirestoreRecyclerAdapter<Note, NoteAdapter.NoteViewHolder> {
+public class NoteAdapter extends ListAdapter<NoteAdapter.NoteItem, NoteAdapter.NoteViewHolder> {
 
-    Context context;
+    public static class NoteItem {
+        public final String docId;
+        public final String title;
+        public final String content;
+        public final String formattedTime;
+        public final long timestampMillis;
 
-    /**
-     * Create a new RecyclerView adapter that listens to a Firestore Query.  See {@link
-     * FirestoreRecyclerOptions} for configuration options.
-     *
-     * @param options
-     */
-    public NoteAdapter(@NonNull FirestoreRecyclerOptions<Note> options, Context context) {
-        super(options);
+        public NoteItem(@NonNull String docId,
+                        @NonNull String title,
+                        @NonNull String content,
+                        @NonNull String formattedTime,
+                        long timestampMillis) {
+            this.docId = docId;
+            this.title = title;
+            this.content = content;
+            this.formattedTime = formattedTime;
+            this.timestampMillis = timestampMillis;
+        }
+    }
+
+    private static final DiffUtil.ItemCallback<NoteItem> DIFF_CALLBACK =
+            new DiffUtil.ItemCallback<NoteItem>() {
+                @Override
+                public boolean areItemsTheSame(@NonNull NoteItem oldItem, @NonNull NoteItem newItem) {
+                    return oldItem.docId.equals(newItem.docId);
+                }
+
+                @Override
+                public boolean areContentsTheSame(@NonNull NoteItem oldItem, @NonNull NoteItem newItem) {
+                    return oldItem.timestampMillis == newItem.timestampMillis
+                            && Objects.equals(oldItem.title, newItem.title)
+                            && Objects.equals(oldItem.content, newItem.content)
+                            && Objects.equals(oldItem.formattedTime, newItem.formattedTime);
+                }
+            };
+
+    private final Context context;
+
+    public NoteAdapter(@NonNull Context context) {
+        super(DIFF_CALLBACK);
         this.context = context;
     }
 
     @Override
-    protected void onBindViewHolder(@NonNull NoteViewHolder holder, int position, @NonNull Note note) {
+    public void onBindViewHolder(@NonNull NoteViewHolder holder, int position) {
+        NoteItem note = getItem(position);
         holder.titleTextView.setText(note.title);
         holder.contentTextView.setText(note.content);
-        holder.timestampTextView.setText(utility.timestampToString(note.timestamp));
+        holder.contentTextView.setVisibility(note.content.isEmpty() ? View.GONE : View.VISIBLE);
+        holder.timestampTextView.setText(note.formattedTime);
 
-        holder.itemView.setOnClickListener((v)->{
-            Intent intent = new Intent(context,NoteDetailsActivity.class);
-            intent.putExtra("title",note.title);
-            intent.putExtra("content",note.content);
-            String docId = this.getSnapshots().getSnapshot(position).getId();
-            intent.putExtra("docId",docId);
+        holder.itemView.setOnClickListener(v -> {
+            int adapterPos = holder.getAdapterPosition();
+            if (adapterPos == RecyclerView.NO_POSITION || adapterPos >= getItemCount()) {
+                return;
+            }
+            NoteItem clickedNote = getItem(adapterPos);
+            Intent intent = new Intent(context, NoteDetailsActivity.class);
+            intent.putExtra("title", clickedNote.title);
+            intent.putExtra("content", clickedNote.content);
+            intent.putExtra("docId", clickedNote.docId);
+            intent.putExtra("formattedTime", clickedNote.formattedTime);
             context.startActivity(intent);
         });
-
     }
 
     @NonNull
     @Override
     public NoteViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.recycler_note_item,parent,false);
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.recycler_note_item, parent, false);
         return new NoteViewHolder(view);
     }
 
-    class NoteViewHolder extends RecyclerView.ViewHolder{
+    static class NoteViewHolder extends RecyclerView.ViewHolder {
 
-        TextView titleTextView,contentTextView,timestampTextView;
+        final TextView titleTextView, contentTextView, timestampTextView;
 
-        public NoteViewHolder(@NonNull View itemView) {
+        NoteViewHolder(@NonNull View itemView) {
             super(itemView);
-
             titleTextView = itemView.findViewById(R.id.note_title_text_view);
             contentTextView = itemView.findViewById(R.id.note_content_text_view);
             timestampTextView = itemView.findViewById(R.id.note_timestamp_text_view);
